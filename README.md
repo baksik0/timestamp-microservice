@@ -1,3 +1,19 @@
 # Timestamp Microservice
 
-This is the boilerplate code for the Timestamp Microservice project. Instructions for building your project can be found at https://www.freecodecamp.org/learn/apis-and-microservices/apis-and-microservices-projects/timestamp-microservice
+Мікросервіс для завдання freeCodeCamp. Повертає час у мілісекундах від початку епохи Unix і рядок у форматі UTC.
+
+## Локальний запуск
+
+```sh
+npm ci
+npm start
+```
+
+Відкрийте [локальну сторінку сервісу](http://localhost:3000/). Змінна середовища `PORT` дає змогу задати інший порт.
+
+| Запит | Результат |
+| --- | --- |
+| `GET /api/2015-12-25` | `{"unix":1451001600000,"utc":"Fri, 25 Dec 2015 00:00:00 GMT"}` |
+| `GET /api/1451001600000` | Та сама дата, передана в мілісекундах |
+| `GET /api/` | Поточний час у полях `unix` і `utc` |
+| `GET /api/invalid` | `{"error":"Invalid Date"}` |

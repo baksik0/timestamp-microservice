@@ -2,6 +2,8 @@
 // where your node app starts
 
 // init project
+process.env.TZ = 'UTC';
+
 var express = require('express');
 var app = express();
 
@@ -11,7 +13,7 @@ var cors = require('cors');
 app.use(cors({optionsSuccessStatus: 200}));  // some legacy browsers choke on 204
 
 // http://expressjs.com/en/starter/static-files.html
-app.use(express.static('public'));
+app.use(express.static(__dirname + '/public'));
 
 // http://expressjs.com/en/starter/basic-routing.html
 app.get("/", function (req, res) {
@@ -19,9 +21,21 @@ app.get("/", function (req, res) {
 });
 
 
-// your first API endpoint... 
-app.get("/api/hello", function (req, res) {
-  res.json({greeting: 'hello API'});
+app.get('/api/:date?', function (req, res) {
+  const input = req.params.date;
+  let date = new Date();
+
+  if (input !== undefined) {
+    const value = /^[+-]?\d+$/.test(input.trim()) ? Number(input) : input;
+    date = new Date(value);
+  }
+
+  const unix = date.getTime();
+  if (Number.isNaN(unix)) {
+    return res.json({ error: 'Invalid Date' });
+  }
+
+  res.json({ unix, utc: date.toUTCString() });
 });
 
 
